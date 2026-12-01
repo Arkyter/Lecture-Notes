@@ -1,0 +1,33 @@
+\section{Day 23: Cohomology (Dec.\ 1, 2026)}
+I missed the first 20 minutes of class, so I don't have notes for that. Please refer to Hunter's notes for the discussion on line bundles on schemes. We also talked about $\ZZ$ on $S^1$.
+
+\begin{theorem} \label{thm:cohomology_of_sheaf_of_units}
+    $H^1(U, \SO_X^\times)$ (where $\SO_X^\times$ denotes the sheaf of units in $\SO_X$) is given by the line bundles $\mathcal L$ \\ trivialized on $U_i$.
+\end{theorem}
+\begin{proof}
+    Given $\mathcal L$, we know there are some maps $\varphi_i \colon \restr{\mathcal L}{U_i} \to \SO_{U_i}$ that constitute isomorphisms. If we have a different set of isomorphisms $\varphi_i' \colon \restr{\mathcal L}{U_i} \to \SO_{U_i}$, then 
+    \[ \varphi_i' \circ \varphi_i\inv \colon \SO_{U_i} \to \SO_{U_i} \]
+    is an isomorphism. Specifically, in regard to the map on sections $\Gamma \SO_{U_i} \to \Gamma \SO_{U_i}$, we have that $1 \mapsto f$; but $f$ has to be a unit. Observe the following diagram:
+    \[ \begin{tikzcd}
+        \Gamma \SO_{U_i} \arrow[r] \arrow[d] & \Gamma \SO_{U_i} \arrow[d] \\
+        \SO_{U_i}(V) \arrow[r] & \SO_{U_i}(V)
+    \end{tikzcd} \]
+    Since $\Gamma \SO_{U_i} \to \SO_{U_i}(V)$ is a ring map, $1$ gets mapped to $1$. By restriction, it is also clear that $\Gamma \SO_{U_i} \to \SO_{U_i}(V)$ sends $f$ to $\restr{f}{V}$. Now,
+    \[ f_{\alpha \beta} = \restr{\varphi_\alpha}{U_\alpha \cap U_\beta} \left(\restr{\varphi_\beta\inv(1)}{U_\alpha \cap U_\beta}\right). \]
+    Here, $f_{\alpha \alpha} = 1$, $f_{\alpha \beta} = f_{\beta \alpha}\inv$, and $f_{\alpha \beta} \circ f_{\beta \gamma} = f_{\alpha \gamma}$. The ambiguity arises from $\varphi_i \mapsto f_i \varphi_i$, where \\ $f_i \in \SO_X^\times(U_i)$. We can remedy this by writing
+    \[ f_{\alpha \beta} \mapsto f_\alpha \inv f_\beta f_\alpha f_\beta, \]
+    where $f_\alpha \inv f_\beta$ is an element of $B^1(U, \SO_X^\times)$. Conversely, given compatible data $f_{\alpha \beta}$, we have
+    \[ f_{\alpha \beta} \colon \SO_{U_\alpha \cap U_\beta} \to \SO_{U_\alpha \cap U_\beta} \]
+    is an isomorphism, from which gluing yields $\restr{\SO_{U_\alpha}}{U_\beta}$ and $\restr{\SO_{U_\beta}}{U_\alpha}$. Additionally,
+    \[ \varphi_1 \otimes \varphi_2 \colon \restr{\left(\mathcal L^{\opname{(1)}} \otimes \mathcal L^{\opname{(2)}}\right)}{U_i} \to \SO_{U_i} \otimes_{\SO_{U_i}} \SO_{U_i} \]
+    constitutes an isomorphism. This yields
+    \[ \opname{mult}\left(\varphi_\beta^{\opname{(1)}} \otimes \varphi_\beta^{\opname{(2)}}\right) \opname{mult}\left(\varphi_\alpha^{\opname{(1)}} \varphi_\alpha^{\opname{(2)}}\right)\inv_{U_\alpha} \opname{mult}\inv(1) = f_{\alpha \beta}^{\opname{(1)}} f_{\alpha \beta}^{\opname{(2)}}. \]
+    Thus, $\smash{R \otimes_R R \stackrel{\text{mult}}{=} R}$.
+\end{proof}
+
+\begin{definition} \label{defn:inverse_of_line_bundle}
+    $\mathcal L^{\otimes} {}\inv$ is the inverse of $\mathcal L$.
+\end{definition}
+For example, we have $\mathcal L \otimes \mathcal L^\otimes {}\inv = \SO_X$. It is homework to check this fact. Consider the group of all line bundles. We call this the \textit{Picard} group,
+\[ \opname{Pic}(X) = \lim_{U \text{ open cover}} H^1_{\text{\v Cech}}(U, \SO_X^\times). \]
+Next time, we will see $\opname{Pic}(X) \cong \ZZ$, where $X$ is $\PP_K^n$. We will do Cartier divisors next class!
