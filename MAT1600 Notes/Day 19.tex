@@ -1,0 +1,148 @@
+\section{Day 19: Uniform Integrability and Optional Stopping (Dec.\ 2, 2026)}
+{\color{amethyst} We will have a review session on Friday, Dec.\ 11, 9:30--11:30am. The final exam will cover everything, and is on Dec. 15, 10--1pm (10am sharp!).} Covered topics include
+\begin{enumerate}[(i)]
+    \item The basics, such as measure theory, etc.
+    \item Law of large numbers,
+    \item Central limit theorem, characteristic functions, Poisson processes,
+    \item Martingales (we will cover $L^1$ martingales/uniformly integrable, optional stopping today).
+\end{enumerate}
+
+\begin{theorem}[Bounded Increment Theorem, Durrett \S4.3.1] \label{thm:bounded_increment_theorem}
+    Let $X_n$ be a martingale with $\abs{X_n - X_{n-1}} \leq 1$ a.s.\ for all $n$. Then $\PP(C \cup D) = 1$, where
+    \begin{align*}
+        C &= \{X_n \text{ converges to a real number}\}, \\
+        D &= \{\limsup X_n = \infty\} \cap \{\liminf X_n = -\infty\},
+    \end{align*}
+    for which we call the respective constituents of $D$ to be $D_1$ and $D_2$.
+\end{theorem}
+As an example, consider $X_n = \xi_1 + \dots + \xi_n$, where the $\xi_i$ are i.i.d., $\abs{\xi_i} \leq 1$, and $\EE \xi_i = 0$.
+\begin{proof}
+    Since $X_n - X_0$ is a martingale, without loss of generality, let $X_0 = 0$. Let $k \in \NN$, and set \\ $N_k = \min\{n \in \NN \mid X_n \leq -k\}$. Consider the martingale $X_{n \wedge N_k}$. We have
+    \[ X_{n \wedge N_k} \geq -k-1 \]
+    a.s.\ for all $n$ by bounded incremenets! Thus, $X_{n \wedge N_k}$ converges a.s.\ to a limit $X^k$; this is true for all $k$ by the martingale convergence theorem \ref{thm:martingale_convergence_theorem}.
+
+    We now have two cases to consider. (i) if $N_k < \infty$ for all $k$, then $\liminf X_n = -\infty$. If $N_k = \infty$ for some $k$, then $X_n$ converges to a real limit. In both cases, we have $\PP(C \cup D_2) = 1$. By a symmetric argument, $\PP(C \cup D_1) = 1$, so both of these together yield $\PP(C \cup D) = 1$ as desired.
+\end{proof}
+
+\begin{theorem}[Borel--Cantelli+, Durrett \S4.3.4] \label{thm:borel_cantelli_plus}
+    Let $A_n$ be a sequence of events, and let $\SF_n = \sigma(A_1, \dots, A_n)$. Then
+    \[ \{A_n \text{ i.o.}\} = \left\{\sum_{n=1}^\infty \PP(A_n \mid \SF_{n-1}) = \infty \right\} \quad \text{a.s.}, \]
+    i.e., $\PP(C \, \Delta \, D) = 0$.
+\end{theorem}
+\begin{proof}
+    Let
+    \[ M_n = \sum_{i=1}^n \mbf 1 (A_i) - \sum_{i=1}^n \PP(A_i \mid \SF_{i-1}). \]
+    Denote the first summation $a_n$, and denote the second summation $b_n$. Then $M_n$ is a martingale with bounded increments. If $M_n$ converges to a real number, then $a_n - b_n$ converges, so $a_n$ and $b_n$ both converge, or they both diverge. On the other hand,
+    \[ \limsup_{n \to \infty} M_n = \infty \implies \lim_{n \to \infty} a_n = \infty, \quad \liminf_{n \to \infty} M_n = -\infty \implies \lim_{n \to \infty} b_n = \infty, \]
+    so $\PP(\{\lim a_n = \infty\} \,\Delta\, \{\lim b_n = \infty\}) = 0$. Note that $\{\lim a_n = \infty\}$ is the same as $\{A_n \text{ i.o.}\}$.
+\end{proof}
+
+\newpage
+We now talk about uniform integrability.
+\begin{definition} \label{defn:uniformly_integrable}
+    A collection of random variables $(X_\alpha)_{\alpha \in I}$ is \textit{uniformly integrable} (UI) if
+    \[ \lim_{M \to \infty} \sup_{\alpha \in I} \,\, \EE \abs{X_\alpha} \mbf 1(\abs{X_\alpha} > M) = 0. \]
+\end{definition} \vspace{-2pt}
+\begin{fact} \label{fact:uniform_integrability_implies_truncation_bounded}
+    Uniform integrability implies $\sup_{\alpha \in I} \EE \abs{X_\alpha} < \infty$. On the other hand, if $\varphi \colon \RR \to \RR$ is any function with
+    \[ \frac{\varphi(x)}{\abs{x}} \to \infty \]
+    as $x \to +\infty$, then $\sup_{\alpha \in I} \EE \varphi(X_\alpha) < \infty$ implies uniform integrability.
+\end{fact}
+\begin{proof}
+    Set
+    \[ \eps_M = \sup_{\abs{x} \geq M} \frac{\abs{x}}{\varphi(x)}. \]
+    Then
+    \[ \EE \abs{X_\alpha} \mbf 1 (\abs{X_\alpha} > M) \leq \eps_M \EE \varphi(X_\alpha) \mbf 1 (\abs{X_\alpha} > M) \leq \eps_M \sup_\alpha \,\, \EE \varphi(X_\alpha), \]
+    for which $\eps_M \to 0$ as $M \to \infty$, and the latter term is finite by assumption.
+\end{proof}
+\begin{theorem}[Durrett \S4.6.3] \label{thm:tfae_convergence_in_probability}
+    Suppose $(X_n)_{n \geq 1}$ is a sequence of random variables such that $X_n \to X$ in probability. Then the following are equivalent:
+    \begin{enumerate}[(i)]
+        \item $(X_n)_{n \geq 1}$ is uniformly integrable.
+        \item $X_n \to X$ in $L^1$, i.e., $\EE \abs{X_n - X} \to 0$ (and that $\EE \abs{X_n}, \EE \abs{X} < \infty$).
+        \item $\EE \abs{X_n} \to \EE \abs{X} < \infty$.
+    \end{enumerate}
+\end{theorem}
+\begin{proof}
+    The proof is in Durrett \S4.6.3. {\color{amethyst} Duncan notes that this proof is not particularly enlightening, it is just routine calculations.}
+\end{proof}
+
+\begin{corollary}[Durrett \S4.6.4] \label{cor:submartingale_tfae}
+    For a submartingale $(X_n)_{n \geq 1}$, the following are equivalent:
+    \begin{enumerate}[(i)]
+        \item $(X_n)_{n \geq 1}$ is uniformly integrable.
+        \item $X_n$ converges almost surely and in $L^1$ to a random variable $X$.
+        \item $X_n$ converges in $L^1$ to a random variable $X$.
+    \end{enumerate}
+\end{corollary}
+\begin{proof}
+    Uniform integrability implies $\sup_n \EE \abs{X_n} < \infty$, so by the martingale convergence theorem \ref{thm:martingale_convergence_theorem}, $X_n$ converges a.s.\ to a limit $X$. The previous theorem \ref{thm:tfae_convergence_in_probability} yields the implication (i) $\Rightarrow$ (ii). (ii) $\Rightarrow$ (iii) is trivial, and (iii) $\Rightarrow$ (i) is given from the fact that $X_n \to X$ in $L^1$ implies $X_n \to X$ in probability, and so $(X_n)_{n \geq 1}$ is uniformly integrable by (ii) $\Rightarrow$ (i) of \ref{thm:tfae_convergence_in_probability}.
+\end{proof}
+
+We now talk about applications to martingales.
+\begin{theorem}[Durrett \S4.6.7] \label{thm:martingale_tfae}
+    If $(X_n)_{n \geq 1}$ is a martingale, then the following are equivalent:
+    \begin{enumerate}[(i)]
+        \item It is uniformly integrable.
+        \item It converges a.s.\ and $L^1$.
+        \item It converges in $L^1$.
+        \item There is an integrable random variable $X$ so that $X_n = \EE(X \mid \SF_n)$.
+    \end{enumerate}
+\end{theorem}
+Note that, in the theorem setup, $X_n$ converges a.s.\ and in $L^1$ to $\EE(X \mid \SF_\infty)$, where $\SF_\infty = \sigma(\bigcup_{n \geq 1} \SF_n)$.
+
+\newpage
+\begin{fact} \label{fact:L^1_convergence_implies_expectation_of_event_convergence}
+    If $X_n \to X$ in $L^1$, then for any event $A$, we have that $\EE X_n \mbf 1_A \to \EE X \mbf 1_A$.
+\end{fact}
+\begin{proof}
+    This proof is left as an exercise.
+\end{proof} \vspace{-2pt}
+\begin{proof}[Proof of \ref{thm:martingale_tfae}]
+    We will prove (iv) $\Rightarrow$ (i) and (iii) $\Rightarrow$ (iv), since (i) $\Leftrightarrow$ (ii) $\Leftrightarrow$ (iii) comes from \ref{cor:submartingale_tfae}. Since $X_n$ is $\SF_n$-measurable, we just need to show that $\EE X_n \mbf 1_A = \EE X \mbf 1_A$ for all $A \in \SF_n$. This implies $\EE(X \mid \SF_n) = X_n$. By the fact from earlier (\ref{fact:L^1_convergence_implies_expectation_of_event_convergence}), $\EE X \mbf 1_A = \lim_{m \to \infty} \EE X_m \mbf 1_A$. Finally, we claim that $\EE X_m \mbf 1_A = \EE X_n \mbf 1_A$ for all $m \geq n$; this is true as $\EE(X_m \mid \SF_n) = X_n$.
+
+    For (iv) $\Rightarrow$ (i), let $X$ be any integrable random variable; first,
+    \[ \lim_{\delta \to 0} \sup_{\{A \mid \PP(A) < \delta\}} \EE \abs{X} \mbf 1_A = 0. \]
+    This is true as, if $\PP(A_n) \to 0$, then $\abs{X} \mbf 1_{A_n} \to 0$ a.s., so $\EE \abs{X} \mbf 1_{A_n} \to 0$ by DCT (with $\abs{X}$ being the \\ dominating function). Now,
+    \[ \sup_{n \in \NN} \EE \abs{X} \mbf 1 (\abs{X_n} > M) \to 0 \]
+    as $M \to \infty$. Since
+    \[ \sup_{n \in \NN} \PP(\abs{X_n} > M) \leq \sup_{n \in \NN} \frac{\EE \abs{X_n}{M}} \leq \frac{\EE \abs{X}}{M} \to 0, \]
+    with the last inequality given by $L^1$ contraction, we finally have
+    \[ \EE \abs{X_n} \mbf 1(\abs{X_n} > M) \leq \EE \abs{X} \mbf 1(\abs{X_n} > M). \]
+    This implies uniform integrability since $\EE(X \mid \SF_n) \mbf 1(\abs{X_n} > M) \leq \EE (\abs{X} \mid \SF_n) \mbf 1 (\abs{X_n} > M)$ (by conditional Jensen), and then we may take expectations on both sides.
+\end{proof}
+
+Let's show that, in this setting, $X_n = \EE(X \mid \SF_n) \to \EE(X \mid \SF_\infty)$ a.s.\ and $L^1$. Let $Y$ be the a.s.\ limit of $X_n$. $Y$i s $\SF_\infty$-measurable, so we just need to show $\EE Y \mbf 1_A = \EE X \mbf 1_A$ for all $A \in \SF_\infty$. 
+\begin{enumerate}[(i)]
+    \item Let $A \subset \SF_n$. We know that $\EE X_m \mbf 1_A \to \EE Y \mbf 1_A$ by \ref{fact:L^1_convergence_implies_expectation_of_event_convergence}. Also, $\EE X_m \mbf 1_A = \EE X \mbf 1_A$ for $m \geq n$.
+    \item This is true for all $A \in \bigcup_{n \geq 1} \SF_n$, so Dynkin's $\pi$--$\lambda$ theorem yields that this is true for all $A \in \sigma(\bigcup_{n \geq 1} \SF_n)$.
+\end{enumerate}
+
+\begin{corollary}[L\'evy's $0$--$1$ Law, Durrett \S4.6.9] \label{cor:levy_0-1_law}
+    Let $(\SF_n)_{n \geq 1}$ be a filtration and $A \in \SF_\infty = \sigma(\bigcup_{n \geq 1} \SF_n)$. Then $\PP(A \mid \SF_n) = \mbf 1_A$ a.s..
+\end{corollary}
+As an example, to prove Kolmogorov's $0$--$1$ law with this, suppose $(X_i)_{i \geq 1}$ is an independent sequence, and $\SF_n = \sigma(X_1, \dots, X_n)$. Then, for $A$ in the tail $\sigma$-algebra, $\PP(A \mid \SF_n) = \PP(A)$, so $\PP(A) = \mbf 1_A$ a.s., and so $\PP(A) \in \{0, 1\}$.
+
+{\color{amethyst} Check out the proof of the strong law of large numbers with martingales in Durrett! We don't have enough time to cover it.}
+
+We now talk about optional stopping. The idea is that, for a martingale $X_n$ and a stopping time $N$, we want to give conditinos such that $\EE X_n = \EE X_N$. Note that this is not always true. For example, let $X_n$ be a simple random walk, and let $N = \min\{n \geq 1 \mid X_n = -1\}$.
+
+\newpage
+\begin{theorem} \label{thm:submartingale_stopping_time}
+    If $X_n$ is a submartingale, $N$ is a stopping time $N \leq k$ a.s. then $\EE X_n \leq \EE X_N \leq X_k$.
+\end{theorem}
+\begin{proof}
+    Observe that the submartingale ``stopped'' or ``started'' at $X_N$ are both submartingales themselves. Indeed, the former corresponds to $X_{N \wedge n}$, which is a submartingale, so $\EE X_0 = \EE X_{N \wedge 0} \leq \EE X_{N \wedge k} = \EE X_N$. The latter corresponds to $X_n - X_{N \wedge n}$, which is also a submartingale, so
+    \[ \EE (X_k - X_{N \wedge k}) \geq \EE (X_0 - X_{0 \wedge k}) = 0. \]
+    Moreover, the first term is equal to $\EE X_k - \EE X_N \geq 0$.
+\end{proof}
+
+We have one more theorem we will prove next time.
+\begin{theorem*}
+    If $(X_n)_{n \geq 1}$ is a submartingale and $N$ is a stopping time such that
+    \begin{enumerate}[(i)]
+        \item $\EE \abs{X_N} < \infty$,
+        \item $(X_n \mbf 1(N > n))_{n \geq 1}$ is uniformly integrable, hten
+    \end{enumerate}
+    $X_{N \wedge n}$ is uniformly integrable and $\EE X_0 \leq \EE X_n$.
+\end{theorem*}
