@@ -1,0 +1,79 @@
+\section{Day 24: Cartier Divisor (Dec.\ 3, 2026)}
+Recall that
+\[ H^1_{\text{\v{C}ech}}(X, \SO_X^\times) = \opname{Pic}(X), \]
+which is the Picard group of line bundles. We now talk about Cartier divisors (assume that $X$ is integral). $X$ has a generic point $\eta$.
+\begin{theorem} \label{thm:line_bundle_embeds_into_constant_sheaf}
+    Every line bundle $\mathcal L$ on $X$ embeds into $\ul{K_X}$, where $\ul{K_X}$ is the constant sheaf
+    \[ \ul{K_X}(U) = \begin{cases} \Frac \SO_{X,\eta} & \text{ if $U$ nonempty}, \\ 0 & \text{otherwise.} \end{cases} \]
+    We dneote $K_X = \Frac \SO_X$ to be the group (the underline denotes sheaf).
+\end{theorem}
+\begin{proof}
+    Let us choose an isomorphism $\mathcal L_\eta \cong \SO_{X,\eta} = K_X$, and let us take any open set $U$ on which $\restr{\mathcal L}{U} \cong \SO_U$. We have
+    \[ \mathcal L_\eta \cong \SO_{U,\eta} = \SO_{X,\eta}. \]
+    For any $U$, $\mathcal L(U) \to \mathcal L_\eta \cong K_X$, which is injective as it is injective on germs. On a $U \subset X$ such that $\restr{\mathcal L}{U} \cong \SO_U$, we have $\SO_U \cong \restr{\mathcal L}{U} \subset K_X(U) = K_X$ has to be an element $f \in K_X$ such that
+    \[ \restr{\mathcal L}{U} \cong f \SO_U \subset K_X. \qedhere \]
+\end{proof}
+
+\begin{definition} \label{defn:cartier_divisor}
+    A \textit{Cartier divisor} $D \in \opname{CaCl}$ is the data of an open covering of $X$ by $U_\alpha$, together with $f_{U_\alpha} \in K_X$, satisfying compatibility conditions $f_{U_\alpha} / f_{U_\beta} \in \SO_X^\ast (U_\alpha \cap U_\beta)$.
+\end{definition}
+
+Thus, we see $\opname{CaCl} = \Gamma \ul{K_X^\ast} / \SO_X^\ast$.
+
+\begin{theorem} \label{thm:line_bundles_are_cartier_divisor}
+    Line bundles in $\ul{K_X}$ correspond to elements of $\opname{CaCl}$.
+\end{theorem}
+\begin{proof}
+    To see the forwards idrection, choose a trivialization and create the data. For the converse direction, take $\mathcal L(U)$ to be all elements of $K_X$ such that $\restr{g_i}{U_\alpha} \in \restr{f}{U_\alpha}\inv \SO_X(U_\alpha)$. The ambiguity of the embdding $\mathcal L \to \ul{K_X}$ is in the choice of isomorphism $\mathcal L_{X, \eta} \cong \SO_{X, \eta} = K_X$ (where the isomorphism is of $\SO_{X,x}$ modules), i.e., multiplication by an element of $K_X^\times$.
+\end{proof}
+
+\begin{definition}[Cartier Divisor Group] \label{defn:cartier_divisor_group}
+    $\opname{CaCl} = (\Gamma K_X^\ast / \SO_X^\ast) / \Gamma K_X^\times$. 
+\end{definition}
+Then $\opname{CaDiv} \cong \Pic(X)$.
+\begin{theorem} \label{thm:sum_of_cartier_divisors}
+    $\mathcal L(D_1 + D_2) = \mathcal L(D_1) \otimes \mathcal L(D_2)^\otimes$, where $D_1, D_2$ are Cartier divisors.
+\end{theorem}
+\begin{proof}
+    Choose $U$ such that $\restr{\mathcal L(D_1)}{U} \cong f\inv \SO_U$, and $\restr{\mathcal L(D_2)}{U} \cong g\inv \SO_U$. Then
+    \[ \mathcal L (D_1) \otimes \mathcal L(D_2) \subset K_X \otimes_{\SO_X} K_X \to K_X \otimes_{K_X} K_X \cong K_X, \]
+    and $f\inv \SO_U \otimes g\inv \SO_U \cong f\inv g\inv \SO_U$.
+\end{proof}
+
+\begin{definition} \label{defn:effective_cartier_divisor}
+    A Cartier divisor is \textit{effective} if $f_\alpha \in \SO_X(U_\alpha)$.
+\end{definition}
+\begin{theorem} \label{thm:diseffective_cartier_divisor}
+    Diseffective Cartier divisors satisfy $\mathcal L(-D) \subset \SO_X$. Consequently, there is an associated closed embedding $Z \hookrightarrow X$ associated to $D$.
+\end{theorem}
+\begin{proof}
+    $\mathcal L(-D) \rvert_{U_\alpha} = f_\alpha \SO_U \subset \SO_{U_\alpha}$.
+\end{proof}
+Note that $U_\alpha = \Spec R$, and $(f_\alpha) \SO_{\Spec R} \subset \SO_{\Spec R}$, and $\wt{(f_\alpha)} \subset \tilde R$.
+
+\newpage
+\begin{theorem} \label{thm:locally_prime_effective}
+    Conversely, any $\tilde I \subset \SO_X$ that is locally prime is an effective Cartier divisor.
+\end{theorem}
+\begin{proof}
+    $\tilde I \rvert_{\Spec R} = \wt{(f)} \subset \tilde R$, with $\Spec R$ chosen to be sufficiently small, and the $f$'s together with $\Spec R$ fit together to a Cartier divisor.
+\end{proof}
+
+We now compute the Picard group of $\PP_K^n$.
+
+\begin{theorem} \label{thm:picard_group_of_proj}
+    $\Pic(\PP_K^n) \cong \ZZ$ generally is $\SO(1)$.
+\end{theorem}
+\begin{proof}
+    Take a line bundle $\mathcal L$ given by a Cartier divisor $D$. We claim that $\restr{\mathcal L}{D_+(x_i)}$ is trivial, where \\ $D_+(x_i) \cong \mbf A_K^n$. To see this, write $\mathcal L \rvert_{D_+(X_i)} \cong \tilde I \hookrightarrow f_i \tilde I \subset K_x$, where $I \subset K[\frac{x_0}{x_i}, \dots, \frac{x_n}{x_i}]$. Similarly, \\ $\mathcal L^{\otimes -1} \rvert_{D_+(x_i)} \cong \tilde J \hookrightarrow g \tilde J \subset K_X$. Observe that
+    \[ f I g J = K\left[\frac{x_0}{x_i}, \dots, \frac{x_n}{x_i}\right] \subset K\left(\frac{x_0}{x_i}, \dots, \frac{x_n}{x_i}\right). \]
+    $K[\frac{x_0}{x_i}, \dots, \frac{x_n}{x_i}]$ is a UFD, so all fractional ideals are prime. Thus, $\restr{\mathcal L}{D_+(X_i)}$ is trivial.
+\end{proof}
+
+$\mathcal L$'s Cartier divisor, when restrictied to $D_+(x_0)$, is $(f, D_+(x_0))$, where $f \in K_{\PP_K^n}$. Choosing $\mathcal L$ by $f\inv \in \Gamma K_{\PP_{K^n}}$, we get that the Cartier divisor on $D_+(x_i)$ is $1$, and $\restr{\mathcal L}{D_+(x_i)} = \SO_{D_+(x_i)}$.
+
+Note that $\restr{\mathcal L}{D_+(x_i)} = f_i \SO_{D_+(x_i)} \subset \ul K_{\PP_K^n}$. Since we have the data of one on $D_+(x_0)$ and one on $D_+(x_i)$, we have that
+\[ \restr{f_i}{D_+(x_0) \cap D_+(x_i)} = \restr{1}{D_+(x_0) \cap D_+(x_i)} \]
+is a unit in $K[\frac{x_0}{x_i}, \dots, \frac{x_n}{x_i}]$. We can look at $f_i$ and $f_j$ on $D_+(x_i) \cap D_+(x_0)$. One is given by $f_i/f_j$, the other is $m_i/m_j$. $D$ is equal to $(x_0/x_i)^m$ on $D_+(x_i)$, and the \smash{\v{C}ech} data is
+\[ \left(\frac{x_0}{x_i}\right)^n / \left(\frac{x_0}{x_j}\right)^m \]
+on $D_+(x_i) \cap D_+(x_j)$, and then you can check that this is $\SO(m)$. It suffices to check that $\SO(m)$ is not trivial to see that it is the only line bundle., i.e., $\SO(m) \neq \SO_X$ for $m \geq 1$. This is clear, however, since $\Gamma SO(m)$ are just the polynomials of degree $m$ inside the polynomial ring, whereas global sections $\Gamma \SO_X = K$.
