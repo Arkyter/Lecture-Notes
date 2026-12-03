@@ -1,0 +1,113 @@
+\section{Day 22: \texorpdfstring{$p$}{p}-adics (Dec.\ 3, 2026)}
+Today's lecture will be a \textit{vista} on what happens next.
+
+We will talk about the $p$-adic numbers. Let $K$ be a number field, and consider $\alpha \in \SO_K$.
+\[ \abs{N_{K/\QQ}(\alpha)} = \prod_{i=1}^n \abs{\sigma_i(\alpha)}^{d_i}. \]
+Another way to measure size is using prime factorization, i.e.,
+\[ (\alpha) = \prod_{\kp \in \SO_K \text{ prime}} \kp^{v_\kp(\alpha)}, \]
+where $v_\kp$ denotes the $\kp$-adic valuation (to be defined in a second!). Define $\abs{\alpha}_\kp \coloneq \norm{\kp}^{-v_p(\alpha)}$. We have
+\[ \abs{N(\alpha)} = \prod_\kp \norm{\kp}^{v_\kp(\alpha)} \implies \left(\prod_i \abs{\sigma_i(\alpha)}^{d_i}\right) \prod_\kp \abs{\alpha}_\kp = 1. \]
+We want to study $p$-norms. For $x \in \QQ^\times$,
+\[ x = p^k \frac{a}{b}, \]
+for some $k \in \ZZ$ such that $p \nmid ab$. With this, we may define $v_p(x) \coloneq k$, $\abs{x}_p = p^{-v_p(x)}$, $v_p(0) = +\infty$, and $\abs{0}_p = 0$. As an example, $v_5(75) = 2$, $\abs{75}_5 = 5^{-2}$, and $\smash{v_5(\frac{1}{15}) = 1}$ and $\smash{\abs{\frac{1}{15}}_5 = 5}$. Note that $p$-adic valuation satisfies
+\[ v_p(xy) = v_p(x) + v_p(y) \implies \abs{xy}_p = \abs{x}_p \abs{y}_p. \]
+We may observe that $v_p(x+y) \geq \min\{v_p(x), v_p(y)\}$, and $\abs{x+y}_p \leq \max\{\abs{x}_p, \abs{y}_p\}$. Recall the triangle inequality $\abs{x + y} \leq \abs{x} + \abs{y}$; clearly, $\abs{\bullet}_p$ satisfies such, so $d_p(x, y) = \abs{x - y}_p$ defines a metric on $\QQ$, where $x$ and $y$ are close if $x - y$ is divisible by a large power of $p$.
+
+Recall that norms on a field satisfy many properties, including that they're nonnegative, linear, and satisfy the triangle inequality.
+\begin{theorem}[Ostrowski] \label{thm:ostrowski}
+    Every norm on $\QQ$ is equivalent to the usual absolute value or $\abs{\bullet}_p$ for some prime $p$.
+\end{theorem}
+Note that equivalent norms define ethe same topology. We'll see that there exists a field $\QQ_p$ which is the completion of $\QQ$ with respect to $\abs{\bullet}_p$. $x$ is close to $y$ if $x - y = 0$ mod $p^n$, for $n >\!\!> 0$. Define the $p$-adic integers as follows,
+\[ \ZZ_p = \left\{\left(a_i \in \frac{\ZZ}{p^i}\right) \mid a_{i+1} \geq a_i \mod p^i \right\}. \]
+This is a ring with $+$ and $\times$ componentwise. If you like, this is a subring
+\[ \ZZ_p \subset \frac{\ZZ}{p} \times \frac{\ZZ}{p^2} \times \dots. \]
+There is a natural ring homomorphism $\iota \colon \ZZ \to \ZZ_p$, given by $n \mapsto (n \mod p^i)_i$. Note that $\ker \iota = \{n \in \ZZ \mid n \geq 0 \mod p^i, i \geq 0\}$. For all $n$, there exists $i$ such that $p^i > n$, so $\ker \iota = \{0\}$, and so $\iota$ is an injection. Let $\pi_n \colon \ZZ_p \to \ZZ/p^n$ be the map $((a_i)) \mapsto a_n$.
+
+\newpage
+\begin{proposition} \label{prop:projection_of_Z_p}
+    $\ZZ_p = \{b_0 + b_1p + b_2p^2 + \dots \mid b_i \in \{0, \dots, p-1\}\}$, and
+    \[ \pi_n(b_0 + b_1p + \dots) = b_0 + b_1p + \dots + b_{n-1}p^{n-1} \in \ZZ/p^n. \]
+\end{proposition} \vspace{-8pt}
+\begin{proof}
+    By the formula for $\pi_n$, $b_0 + b_1p + \dots$ defines an element of $\ZZ_p$. Note that every element of $\ZZ/p^n$ has a unique base $p$ expression $b_0 + \dots + b_{n-1} p^{n-1}$. We need to show that, for every element $(a_i) \in \ZZ_p$, there exists a corresponding power series in $p$:
+    \[ a_0 = b_0, \quad a_1 = b_0 + p b_1, \quad \dots \]
+    by comparing, we see $a_1 - b_0 = 0 \mod p$, so there exists a unique $b_1 \in \{0, \dots, p-1\}$ such that \\ $a_1 = b_0 + p b_1$. Inductively, we get $b_0, \dots, b_{n-1}$ and
+    \[ a_{n-1} = b_0 + b_1p + \dots + b_{n-1} p^{n-1} \implies a_n - a_{n-1} = 0 \mod p^{n-1}. \]
+    Thus, $a_n - (n_0 + \dots + b_{n-1} p^{n-1}) = b_n p^n$ for some unique $b_n \in \{0, \dots, p-1\}$.
+\end{proof}
+
+\begin{proposition} \label{prop:unit_in_Z_p}
+    An element $u \in \ZZ_p$ is a unit if and only if $\pi_1(u) \neq 0$, i.e., $u \equiv 0 \mod p$. Every nonzero $x \in \ZZ_p$ has a unique expression as $x = p^k u$, where $u \in \ZZ_p^\times$.
+\end{proposition}
+\begin{proof}
+    Suppose $\pi_1(u) \neq 0$. Recall that units in $(\ZZ/p^n)$ are (classes of) numbers relatively prime to $p$. Thus, $\pi_1(u) \in \ZZ/p^i$ is invertible, and the inverses form a compatible family, and define $u\inv$. Now, given $y = b_0 + b_1p + \dots$, we have that $py = v_0p + v_1p^2 + \dots$, and if $x = b_k p^k + \dots$ with $b_k \neq 0$, then
+    \[ x = p^k (b_k + b_{k+1}p + \dots), \]
+    where the latter constitutes a unit.
+\end{proof}
+
+\begin{corollary} \label{cor:Z_p_integral_domain}
+    $\ZZ_p$ is an integral domain.
+\end{corollary}
+\begin{proof}
+    Suppose $x \neq 0$ and $y \neq 0$. Then $x = p^k u$, $y = p^e\ll v$, where $u, v \in \ZZ_p^\times$. $xy = p^{k+\ell} uv \neq 0$, where $uv$ is a unit, so we are done.
+\end{proof}
+\begin{definition} \label{defn:Q_p}
+    $\QQ_p$ is the fraction field of $\ZZ_p$
+\end{definition}
+
+\begin{proposition}
+    Let $x \in \QQ_p$. Then $x = p^m u$, $m \in \ZZ$, $u \in \ZZ_p^\times$. In particular, $\QQ_p = \ZZ_p[1/p]$.
+\end{proposition}
+\begin{proof}
+    Let $x = a/b$, where $a, b \in \ZZ_p$ with $a, b \neq 0$. $a = p^k u$ and $b = p^\ell v$, so $a/b = p^{k - \ell} (u v\inv)$.
+\end{proof}
+
+The upshot is that every element of $\QQ_p$ can be uniquely represented as $b_{-k} p^{-k} + \dots + b_0 + b_1p + \dots$, for some $k$, $b_i \in \{0, \dots, p-1\}$. We can also define $v_p(x) = k$ when $x = p^k u$, and now, $k \in \ZZ$ (not necessarily positive). Thus, in the same way, we get a field norm on $\QQ_p$. Note that
+\[ \ZZ_p = \{x \in \QQ_p \mid \abs{x}_p \leq 1\}, \quad \ZZ_p^\times = \{x \in \QQ_p \mid \abs{x}_p = 1\}. \]
+
+\begin{theorem}[Hensel's Lemma] \label{thm:hensel_lemma}
+    Let $f \in \ZZ_p[x]$ and $a \in \ZZ_p$. Set $f(a) = 0 \mod p$ and $f'(a) \neq 0 \mod p$. Then there exists a unique $\alpha \in \ZZ_p$ such that $f(\alpha) = 0$ and $\alpha = a \mod p$.
+\end{theorem}
+\begin{proof}
+    Equivalently, we can show that there exists a lift of $\ol a \in \ZZ/p$ to a solution mod $p^n$ for all $n$. Inductively, suppose we have a solution $\alpha_n \mod p^n$. We want to find $\alpha_{n+1} = \alpha_n + tp^n$, and $t \in \{0, \dots, p-1\}$ such that $f(\alpha_{n+1}) = 0 \mod p^{n+1}$. Observe that there exists a polynomial $g(x, y) \in \ZZ_p[x, y]$ such that $f(x + y) = f(x) + y f'(x) + y^2 g(x, y)$. This follows from the binomial theorem, and we get
+    \[ f(\alpha_n + t p^n) = f(\alpha_n) + tp^n f'(\alpha_n) + t^2 p^{2n} g(x, y), \]
+    \newpage
+    which is exactly $f(\alpha_n) + tp^n f'(\alpha_n)$ mod $p^{n+1}$. Since $f'(\alpha_n) = f'(a) \neq 0 \mod p$, we have that $f'(\alpha_n) \in (\ZZ/p^{n+1})^\times$, and so
+    \[ t = - \frac{f(\alpha_n)}{p^n} \cdot f'(\alpha_n)\inv \mod p, \]
+    which makes sense because $f(\alpha_n) = 0 \mod p^n$ and
+    \[ f(\alpha_n) = p^n \frac{f(\alpha_n)}{p^n}. \]
+    This uniquely determines $t$, so we are done.
+\end{proof}
+
+As an example, consider $\sqrt{-1} \in \QQ_5$. Consider $f(x) = x^2 + 1$. Mod $5$, the roots are $2$ and $3$, where \\ $f'(2) = 4 \neq 0 \mod 5$, so there exists $\sqrt{-1} \in \ZZ_5$ lifting $2$ by Hensel's lemma. For $\alpha = 2 \mod 5$, we have $\alpha_2 = 2 + 1 \cdot 5 = 7$, and $f(7) = 50$, which is $0$ mod $5$.
+
+We now try the example mod $5^3$. $\alpha_3 = 7 + 25t$, and so
+\[ 0 = \frac{f(7)}{5^2} + t f'(7) = 2 + t \cdot 14 = 2 + 4t \mod 5, \]
+so $t = 2 \mod 5$, and $\alpha_3 = 7 + 25 \cdot 2 = 57$.
+
+How can a root fail to exist? We can look at obstructions.
+\begin{enumerate}[(i)]
+    \item The residue field obstruction $x^2 = -1$ has no root in $\QQ_3$. Take valuations $v_3(x^2) = 2 v(x) = v(-1) = 0$. This means any $x \in \ZZ_p = \{y \in \QQ_p \mid v(y) \geq 0\}$. If there exists such $x$, then we may reduce $\mod 3$ to get a root in $\ZZ/3$, but $(-1)$ is not a square $\mod 3$.
+    \item We can look at a valuation obstruction, i.e., $x^2 = p$ has no solution in $\QQ_p$ if $x \in \QQ_p$ such that $x^2 = p$ has $v_p(x^2) = 2 v_p(x) = v_p(p) = 1$. Then $v_p(x) = \frac{1}{2}$, which is impossible.
+\end{enumerate}
+
+\begin{proposition} \label{prop:Z_p_integrally_closed}
+    $\ZZ_p$ is integrally closed. 
+\end{proposition}
+\begin{proof}
+    Let $a \in \QQ_p$ be a root of $p(x) = x^n + b_{n-1} x^{n-1} + \dots + b_0$, and $b_i \in \ZZ_p$. Suppose $a \notin \ZZ_p$, so $v_p(a) < 0$. Then
+    \[ v_p(b_i a^i) \geq v_p(a^i) = i v_p(a) > n v_p(a) = v_p(a^n), \]
+    and $v_p(a^n)$ is the unique term of the valuation. Thus, $v_p(f(a)) = v_p(a^n)$.
+\end{proof}
+
+We now prove completeness and that $\QQ$ is dense, i.e., you can take a rational number arbitrarily close to anything in $\QQ_p$.
+\begin{proposition} \label{prop:p-adics_complete}
+    $\ZZ_p$ (and hence $\QQ_p$) is complete.
+\end{proposition}
+\begin{proof}
+    Take $a_n \in \ZZ_p$ a Cauchy sequence. For all $k$, there exists $N$ such that, for all $n_1, n_2 > N$, we have
+    \[ \abs{a_{n_1} - a_{n_2}} < p^{-(k+1)}. \]
+    Define $(\ell_k)$ by $\ell_k = a_n \mod p^{k+1}$ for $n > N$. This defines the limit in $\ZZ_p$.
+\end{proof}
+
+For density, just truncate the base $p$ expansion.
